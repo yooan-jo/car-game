@@ -74,6 +74,13 @@ button{
         font-size:26px;
     }
 }
+#mobileControls{
+    display:flex;
+}
+
+body{
+    touch-action:none;
+}
 
 </style>
 </head>
@@ -122,6 +129,9 @@ Number(localStorage.getItem('highscore')) || 0;
 highScoreEl.textContent = highScore;
 
 const keys = {};
+let mobileLeft = false;
+let mobileRight = false;
+let mobileBoost = false;
 
 document.addEventListener('keydown',e=>{
     keys[e.key] = true;
@@ -225,10 +235,9 @@ function drawCar(){
     ctx.fillRect(13,25,12,12);
 
     if(
-        (keys['Shift'] ||
-mobileBoost) &&
-        car.boost > 0
-    ){
+    (keys['Shift'] || mobileBoost) &&
+    car.boost > 0
+){
 
         ctx.fillStyle='orange';
 
@@ -511,6 +520,54 @@ document.getElementById('rightBtn');
 const boostBtn =
 document.getElementById('boostBtn');
 
+function bindTouch(
+    button,
+    startFn,
+    endFn
+){
+
+    button.addEventListener(
+        "touchstart",
+        e=>{
+            e.preventDefault();
+            startFn();
+        }
+    );
+
+    button.addEventListener(
+        "touchend",
+        e=>{
+            e.preventDefault();
+            endFn();
+        }
+    );
+
+    button.addEventListener(
+        "touchcancel",
+        e=>{
+            e.preventDefault();
+            endFn();
+        }
+    );
+}
+
+bindTouch(
+    leftBtn,
+    ()=>mobileLeft=true,
+    ()=>mobileLeft=false
+);
+
+bindTouch(
+    rightBtn,
+    ()=>mobileRight=true,
+    ()=>mobileRight=false
+);
+
+bindTouch(
+    boostBtn,
+    ()=>mobileBoost=true,
+    ()=>mobileBoost=false
+);
 </script>
 
 </body>
