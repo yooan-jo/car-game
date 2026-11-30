@@ -34,6 +34,47 @@ button{
 #restartBtn{
     display:none;
 }
+#mobileControls{
+    margin-top:15px;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+#mobileControls button{
+    width:80px;
+    height:80px;
+    border:none;
+    border-radius:50%;
+    font-size:30px;
+    background:#333;
+    color:white;
+    touch-action:none;
+    user-select:none;
+}
+
+#mobileControls button:active{
+    background:#666;
+}
+
+@media (max-width: 500px){
+
+    canvas{
+        width:95vw;
+        height:auto;
+    }
+
+    #info{
+        font-size:14px;
+    }
+
+    #mobileControls button{
+        width:70px;
+        height:70px;
+        font-size:26px;
+    }
+}
+
 </style>
 </head>
 <body>
@@ -51,7 +92,11 @@ button{
 <br>
 
 <canvas id="game" width="400" height="600"></canvas>
-
+<div id="mobileControls">
+    <button id="leftBtn">◀</button>
+    <button id="boostBtn">🚀</button>
+    <button id="rightBtn">▶</button>
+</div>
 <script>
 
 const canvas = document.getElementById('game');
@@ -180,7 +225,8 @@ function drawCar(){
     ctx.fillRect(13,25,12,12);
 
     if(
-        keys['Shift'] &&
+        (keys['Shift'] ||
+mobileBoost) &&
         car.boost > 0
     ){
 
@@ -306,13 +352,18 @@ function update(){
 
     }
 
-    if(keys['ArrowLeft']){
+    if(
+    keys['ArrowLeft'] ||
+    mobileLeft
+){
 
         car.speed -= accel;
 
     }
-
-    if(keys['ArrowRight']){
+    if(
+    keys['ArrowRight'] ||
+    mobileRight
+){
 
         car.speed += accel;
 
@@ -450,6 +501,15 @@ ctx.fillText(
     200,
     300
 );
+
+const leftBtn =
+document.getElementById('leftBtn');
+
+const rightBtn =
+document.getElementById('rightBtn');
+
+const boostBtn =
+document.getElementById('boostBtn');
 
 </script>
 
