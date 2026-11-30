@@ -99,11 +99,6 @@ body{
 <br>
 
 <canvas id="game" width="400" height="600"></canvas>
-<div id="mobileControls">
-    <button id="leftBtn">◀</button>
-    <button id="boostBtn">🚀</button>
-    <button id="rightBtn">▶</button>
-</div>
 <script>
 
 const canvas = document.getElementById('game');
@@ -132,6 +127,29 @@ const keys = {};
 let mobileLeft = false;
 let mobileRight = false;
 let mobileBoost = false;
+let touchX = null;
+
+canvas.addEventListener("touchstart", e => {
+
+    e.preventDefault();
+
+    touchX = e.touches[0].clientX;
+
+});
+
+canvas.addEventListener("touchmove", e => {
+
+    e.preventDefault();
+
+    touchX = e.touches[0].clientX;
+
+});
+
+canvas.addEventListener("touchend", () => {
+
+    touchX = null;
+
+});
 
 document.addEventListener('keydown',e=>{
     keys[e.key] = true;
@@ -361,22 +379,32 @@ function update(){
 
     }
 
-    if(
-    keys['ArrowLeft'] ||
-    mobileLeft
-){
+    if(keys['ArrowLeft']){
+    car.speed -= accel;
+}
+
+if(keys['ArrowRight']){
+    car.speed += accel;
+}
+
+if(touchX !== null){
+
+    const rect =
+        canvas.getBoundingClientRect();
+
+    const center =
+        rect.left + rect.width / 2;
+
+    if(touchX < center){
 
         car.speed -= accel;
 
-    }
-    if(
-    keys['ArrowRight'] ||
-    mobileRight
-){
+    }else{
 
         car.speed += accel;
 
     }
+}
 
     car.speed *= car.friction;
 
@@ -567,6 +595,30 @@ bindTouch(
     boostBtn,
     ()=>mobileBoost=true,
     ()=>mobileBoost=false
+);
+
+let mobileBoost = false;
+
+canvas.addEventListener(
+    "touchstart",
+    e=>{
+
+        if(e.touches.length >= 2){
+
+            mobileBoost = true;
+
+        }
+
+    }
+);
+
+canvas.addEventListener(
+    "touchend",
+    ()=>{
+
+        mobileBoost = false;
+
+    }
 );
 </script>
 
